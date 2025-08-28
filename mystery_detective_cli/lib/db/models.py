@@ -12,6 +12,9 @@ class Detective(Base):
     username = Column(String, unique=True, nullable=False)
     password = Column(String, nullable=False)
 
+    # Link to cases this detective is assigned to
+    cases = relationship("Case", back_populates="detective")
+
     def __repr__(self):
         return f"<Detective(username={self.username})>"
 
@@ -24,6 +27,9 @@ class Case(Base):
     description = Column(Text, nullable=False)
     status = Column(String, default="Open", nullable=False)
 
+    # Make detective_id NOT NULL
+    detective_id = Column(Integer, ForeignKey("detectives.id"), nullable=False)
+
     suspects = relationship(
         "Suspect",
         back_populates="case",
@@ -35,8 +41,10 @@ class Case(Base):
         cascade="all, delete-orphan"
     )
 
+    detective = relationship("Detective", back_populates="cases")
+
     def __repr__(self):
-        return f"<Case(title={self.title}, status={self.status})>"
+        return f"<Case(title={self.title}, status={self.status}, detective_id={self.detective_id})>"
 
 
 class Suspect(Base):
@@ -44,13 +52,14 @@ class Suspect(Base):
 
     id = Column(Integer, primary_key=True)
     name = Column(String, nullable=False)
-    alibi = Column(Text, nullable=True)
+    # Alibi must always be given now
+    alibi = Column(Text, nullable=False)
     case_id = Column(Integer, ForeignKey("cases.id"), nullable=False)
 
     case = relationship("Case", back_populates="suspects")
 
     def __repr__(self):
-        return f"<Suspect(name={self.name}, case_id={self.case_id})>"
+        return f"<Suspect(name={self.name}, alibi={self.alibi}, case_id={self.case_id})>"
 
 
 class Clue(Base):

@@ -21,23 +21,25 @@ INTERVIEWS = {
         ],
     },
     "The Missing Necklace": {
-        "The Socialite's Niece": [
-            ("Where were you during the gala?", "On the balcony taking calls."),
-            ("Do you know about the dressing room?", "I only went there to fix my makeup, briefly.")
+        "Mr Black": [
+            ("Where were you during the gala?", "Near the bar, enjoying a quiet drink."),
+            ("Did you notice anything odd in the dressing room?", "Only that Ms. White seemed nervous when she left."),
         ],
-        "The Chauffeur": [
-            ("Where were you during the gala?", "Waiting by the car out front."),
-            ("Any reason glove fibers might be inside?", "My gloves? I never went in.")
+        "Ms. White": [
+            ("Where were you during the gala?", "Chatting with guests in the main hall."),
+            ("Why were you seen near the dressing room?", "I went to adjust my necklace, but then realized it was missing!"),
         ],
     },
     "The Poisoned Tea": {
-        "The Host": [
-            ("Where were you during the tea service?", "In the kitchen preparing desserts."),
-            ("Did you handle the victim’s cup?", "No, I let the staff handle service.")
+        "Mr. Green": [
+            ("Where were you when the tea was being prepared?", "I was in the library... alone. I prefer my books over gossip."),
+            ("Did you see who poured the tea?", "Mrs. Scarlet was holding the tray, but she claimed the maid prepared it."),
+            ("Why were traces of poison found on your handkerchief?", "I... spilled some medicine earlier. You can’t think I’d poison anyone!"),
         ],
-        "Rival Socialite": [
-            ("Do you dislike the victim?", "We compete, but I wouldn't harm them."),
-            ("Were you near the service table?", "Only to grab a napkin, briefly.")
+        "Mrs. Scarlet": [
+            ("Why were you carrying the tray of tea?", "The maid was late, and I didn’t want to appear rude. I simply served it."),
+            ("Mr. Green says you poured the tea yourself. Is that true?", "He’s lying! I only handed the cups around; I never touched the teapot."),
+            ("Why did the maid say you asked her to fetch sugar from the pantry just before tea?", "That’s nonsense! I only asked for a spoon, nothing more."),
         ],
     },
 }
@@ -52,12 +54,12 @@ VERDICTS = {
         "Lady Grey": (False, "Lady Grey was innocent. The maid later confirmed her alibi, and the prints didn't match."),
     },
     "The Missing Necklace": {
-        "The Socialite's Niece": (True, "The Niece was guilty. Security footage and glove fibers tied her to the dressing room."),
-        "The Chauffeur": (False, "The Chauffeur was innocent. Logs proved he never left the car zone."),
+        "Mr. Black": (False, "Mr. Black was innocent. His time at the bar was confirmed by witnesses."),
+        "Ms. White": (True, "Ms. White was guilty! Her fingerprints were found on the broken clasp of the missing necklace."),
     },
     "The Poisoned Tea": {
-        "Rival Socialite": (True, "The Rival Socialite was guilty. Cup swap evidence and cyanide traces sealed the case."),
-        "The Host": (False, "The Host was innocent. Kitchen staff confirmed they never handled the victim’s cup."),
+        "Mr. Green": (False, "Mr. Green was innocent. His handkerchief contained medicine, not poison."),
+        "Mrs. Scarlet": (True, "Mrs. Scarlet was guilty. She dismissed the maid, poured the poisoned tea, and her lies gave her away."),
     },
 }
 
